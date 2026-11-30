@@ -1,4 +1,17 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, devices } from '@playwright/test';
+
+function noSystemSpeech() {
+  window.__audioElements=[];
+  window.__systemSpeechCalls=0;
+  const OriginalAudio=window.Audio;
+  window.Audio=function(...args){const audio=new OriginalAudio(...args);window.__audioElements.push(audio);return audio;};
+  window.Audio.prototype=OriginalAudio.prototype;
+  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],addEventListener(){},cancel(){},speak(){window.__systemSpeechCalls++;}}});
+}
+async function expectRecording(page,id) {
+  await page.waitForFunction(id=>window.__audioElements?.some(audio=>audio.currentSrc.endsWith(`/audio/sl/${id}.mp3`)&&!audio.paused&&audio.currentTime>0),id);
+  expect(await page.evaluate(()=>window.__systemSpeechCalls)).toBe(0);
+}
 
 async function traceGlyph(page, upper, includeCaron = true) {
   const segments = await page.locator('.game-trace-canvas').evaluate((canvas, {upper, includeCaron}) => {
@@ -122,11 +135,7 @@ test('completed round can resume after navigation without duplicate progress',as
 });
 
 test('picture menu removes slogans and explains each game without starting it',async({page})=>{
-  await page.addInitScript(()=>{
-    window.__spoken=[];
-    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'sl-SI',name:'Testni glas'}],addEventListener(){},cancel(){},speak(utterance){window.__spoken.push(utterance.text);}}});
-    Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(text){this.text=text;}}});
-  });
+  await page.addInitScript(noSystemSpeech);
   await page.goto('/');
   await expect(page.locator('.picture-home p, .eyebrow, .hero-footnote, .activity-description, .site-footer')).toHaveCount(0);
   await expect(page.getByText('IGRAJ SE. ODKRIVAJ. RASTI.',{exact:true})).toHaveCount(0);
@@ -134,28 +143,91 @@ test('picture menu removes slogans and explains each game without starting it',a
   await expect(page.locator('.activity-help')).toHaveCount(5);
   await page.locator('.activity-help[data-help="find"]').click();
   await expect(page.locator('.activity-choice.is-explained')).toHaveCount(1);
-  expect(await page.evaluate(()=>window.__spoken.at(-1))).toContain('Poglej sliko');
+  await expectRecording(page,'mode-find');
   expect(new URL(page.url()).hash).not.toBe('#play');
   await page.locator('[data-action="mute"]').click();
   await page.locator('.owl-help[data-help="page"]').click();
   await expect(page.locator('[data-action="mute"]')).toHaveAttribute('aria-label','Izklopi zvok');
-  expect(await page.evaluate(()=>window.__spoken.at(-1))).toContain('oranžni trikotnik');
+  await expectRecording(page,'home-help');
   await page.locator('[data-start="find"]').click();
   await page.locator('.owl-help[data-help="round"]').click();
-  expect(await page.evaluate(()=>window.__spoken.at(-1))).toContain('avto');
+  await expectRecording(page,'find-a');
   await page.locator('[data-answer="A"]').click();
   await page.locator('.owl-help[data-help="round"]').click();
   await expect(page.locator('[data-action="next"]')).toHaveClass(/is-explained/);
-  expect(await page.evaluate(()=>window.__spoken.at(-1))).toContain('oranžno puščico');
+  await expectRecording(page,'next-help');
 });
 
-test('missing speech has a concise adult-help fallback',async({page})=>{
-  await page.addInitScript(()=>{
-    Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],addEventListener(){},cancel(){}}});
-  });
+test('bundled audio plays and stops even with no Slovenian system voice',async({page})=>{
+  await page.addInitScript(noSystemSpeech);
   await page.goto('/');await page.locator('.owl-help').click();
-  await expect(page.getByRole('dialog')).toContainText('Slovenski glas ni na voljo');
-  await expect(page.getByRole('button',{name:'Odpri kotiček za odrasle',exact:true})).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expectRecording(page,'home-help');
+  await page.locator('[data-action="mute"]').click();
+  await expect.poll(()=>page.evaluate(()=>window.__audioElements.every(audio=>audio.paused))).toBe(true);
+  await page.locator('.activity-help[data-help="match"]').click();
+  await expectRecording(page,'mode-match');
+  await page.locator('[data-nav="letters"]').click();
+  await expectRecording(page,'letters-help');
+  await page.locator('[data-letter="Ž"]').click();
+  await expectRecording(page,'find-z-caron');
+});
+
+test('touchscreen Android-style browser uses real files without speech synthesis',async({browser})=>{
+  const context=await browser.newContext({...devices['Pixel 5']});
+  const page=await context.newPage();
+  try{
+    await page.addInitScript(noSystemSpeech);
+    await page.goto('http://127.0.0.1:4175/');
+    await page.locator('.owl-help').tap();
+    await expectRecording(page,'home-help');
+    await page.locator('[data-start="sound"]').tap();
+    await expectRecording(page,'find-a');
+    await page.locator('.game-listen').tap();
+    await expectRecording(page,'word-a');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  }finally{await context.close();}
+});
+
+test('a failed audio download shows retry and can recover',async({page})=>{
+  await page.addInitScript(noSystemSpeech);
+  await page.route('**/audio/sl/mode-find.mp3',route=>route.abort('failed'));
+  await page.goto('/');
+  await page.locator('.activity-help[data-help="find"]').click();
+  await expect(page.locator('.owl-help')).toHaveAttribute('data-audio-state','error');
+  await expect(page.locator('#audio-playback-status')).toContainText('Posnetek se ni naložil');
+  await page.unroute('**/audio/sl/mode-find.mp3');
+  await page.locator('.activity-help[data-help="find"]').click();
+  await expectRecording(page,'mode-find');
+});
+
+test('autoplay permission rejection has a tap-to-retry cue',async({page})=>{
+  await page.addInitScript(noSystemSpeech);
+  await page.addInitScript(()=>{
+    const originalPlay=HTMLMediaElement.prototype.play;
+    let blockedOnce=false;
+    HTMLMediaElement.prototype.play=function(){
+      if(this.src.endsWith('/audio/sl/home-help.mp3')&&!blockedOnce){blockedOnce=true;return Promise.reject(new DOMException('User gesture required','NotAllowedError'));}
+      return originalPlay.call(this);
+    };
+  });
+  await page.goto('/');
+  await page.locator('.owl-help').click();
+  await expect(page.locator('.owl-help')).toHaveAttribute('data-audio-state','blocked');
+  await page.locator('.owl-help').click();
+  await expectRecording(page,'home-help');
+});
+
+test('all bundled MP3 assets are served under the configured public path',async({request})=>{
+  const {SPEECH_CLIPS}=await import('../src/speech-catalog.js');
+  for(let i=0;i<SPEECH_CLIPS.length;i+=12){
+    await Promise.all(SPEECH_CLIPS.slice(i,i+12).map(async clip=>{
+      const response=await request.get(`/audio/sl/${clip.id}.mp3`);
+      expect(response.status(),clip.id).toBe(200);
+      expect(response.headers()['content-type'],clip.id).toMatch(/audio\/(mpeg|mp3)/);
+      expect((await response.body()).length,clip.id).toBeGreaterThan(250);
+    }));
+  }
 });
 
 test('all 25 trace shapes can be completed with accurate glyph coverage',async({page})=>{

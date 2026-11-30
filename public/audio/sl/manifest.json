@@ -1,0 +1,1495 @@
+{
+  "voice": "sl_SI-artur-medium",
+  "sampleRateHz": 22050,
+  "bitrateKbps": 48,
+  "clips": [
+    {
+      "id": "home-help",
+      "file": "home-help.mp3",
+      "bytes": 46908,
+      "durationSeconds": 7.81
+    },
+    {
+      "id": "letters-help",
+      "file": "letters-help.mp3",
+      "bytes": 28414,
+      "durationSeconds": 4.73
+    },
+    {
+      "id": "stickers-help",
+      "file": "stickers-help.mp3",
+      "bytes": 40012,
+      "durationSeconds": 6.66
+    },
+    {
+      "id": "result-help",
+      "file": "result-help.mp3",
+      "bytes": 28570,
+      "durationSeconds": 4.75
+    },
+    {
+      "id": "next-help",
+      "file": "next-help.mp3",
+      "bytes": 22928,
+      "durationSeconds": 3.81
+    },
+    {
+      "id": "locked-help",
+      "file": "locked-help.mp3",
+      "bytes": 45968,
+      "durationSeconds": 7.65
+    },
+    {
+      "id": "mode-find",
+      "file": "mode-find.mp3",
+      "bytes": 39072,
+      "durationSeconds": 6.5
+    },
+    {
+      "id": "mode-match",
+      "file": "mode-match.mp3",
+      "bytes": 29981,
+      "durationSeconds": 4.99
+    },
+    {
+      "id": "mode-sound",
+      "file": "mode-sound.mp3",
+      "bytes": 40012,
+      "durationSeconds": 6.66
+    },
+    {
+      "id": "mode-trace",
+      "file": "mode-trace.mp3",
+      "bytes": 41266,
+      "durationSeconds": 6.87
+    },
+    {
+      "id": "mode-memory",
+      "file": "mode-memory.mp3",
+      "bytes": 37661,
+      "durationSeconds": 6.27
+    },
+    {
+      "id": "memory-upper",
+      "file": "memory-upper.mp3",
+      "bytes": 25593,
+      "durationSeconds": 4.26
+    },
+    {
+      "id": "memory-mixed",
+      "file": "memory-mixed.mp3",
+      "bytes": 26846,
+      "durationSeconds": 4.47
+    },
+    {
+      "id": "memory-retry",
+      "file": "memory-retry.mp3",
+      "bytes": 16502,
+      "durationSeconds": 2.74
+    },
+    {
+      "id": "memory-hint",
+      "file": "memory-hint.mp3",
+      "bytes": 25906,
+      "durationSeconds": 4.31
+    },
+    {
+      "id": "choice-retry",
+      "file": "choice-retry.mp3",
+      "bytes": 16032,
+      "durationSeconds": 2.66
+    },
+    {
+      "id": "trace-caron",
+      "file": "trace-caron.mp3",
+      "bytes": 20107,
+      "durationSeconds": 3.34
+    },
+    {
+      "id": "trace-outside",
+      "file": "trace-outside.mp3",
+      "bytes": 28727,
+      "durationSeconds": 4.78
+    },
+    {
+      "id": "trace-more",
+      "file": "trace-more.mp3",
+      "bytes": 29981,
+      "durationSeconds": 4.99
+    },
+    {
+      "id": "finish-new",
+      "file": "finish-new.mp3",
+      "bytes": 30295,
+      "durationSeconds": 5.04
+    },
+    {
+      "id": "finish-full",
+      "file": "finish-full.mp3",
+      "bytes": 33899,
+      "durationSeconds": 5.64
+    },
+    {
+      "id": "leave-help",
+      "file": "leave-help.mp3",
+      "bytes": 24966,
+      "durationSeconds": 4.15
+    },
+    {
+      "id": "voice-test",
+      "file": "voice-test.mp3",
+      "bytes": 28727,
+      "durationSeconds": 4.78
+    },
+    {
+      "id": "word-a",
+      "file": "word-a.mp3",
+      "bytes": 4747,
+      "durationSeconds": 0.78
+    },
+    {
+      "id": "letter-a",
+      "file": "letter-a.mp3",
+      "bytes": 7881,
+      "durationSeconds": 1.31
+    },
+    {
+      "id": "find-a",
+      "file": "find-a.mp3",
+      "bytes": 28257,
+      "durationSeconds": 4.7
+    },
+    {
+      "id": "match-a",
+      "file": "match-a.mp3",
+      "bytes": 21831,
+      "durationSeconds": 3.63
+    },
+    {
+      "id": "trace-a",
+      "file": "trace-a.mp3",
+      "bytes": 39855,
+      "durationSeconds": 6.64
+    },
+    {
+      "id": "hint-letter-a",
+      "file": "hint-letter-a.mp3",
+      "bytes": 24652,
+      "durationSeconds": 4.1
+    },
+    {
+      "id": "hint-picture-a",
+      "file": "hint-picture-a.mp3",
+      "bytes": 25906,
+      "durationSeconds": 4.31
+    },
+    {
+      "id": "correct-a",
+      "file": "correct-a.mp3",
+      "bytes": 21831,
+      "durationSeconds": 3.63
+    },
+    {
+      "id": "reward-a",
+      "file": "reward-a.mp3",
+      "bytes": 26533,
+      "durationSeconds": 4.41
+    },
+    {
+      "id": "word-b",
+      "file": "word-b.mp3",
+      "bytes": 6784,
+      "durationSeconds": 1.12
+    },
+    {
+      "id": "letter-b",
+      "file": "letter-b.mp3",
+      "bytes": 7098,
+      "durationSeconds": 1.18
+    },
+    {
+      "id": "find-b",
+      "file": "find-b.mp3",
+      "bytes": 29824,
+      "durationSeconds": 4.96
+    },
+    {
+      "id": "match-b",
+      "file": "match-b.mp3",
+      "bytes": 22771,
+      "durationSeconds": 3.79
+    },
+    {
+      "id": "trace-b",
+      "file": "trace-b.mp3",
+      "bytes": 42833,
+      "durationSeconds": 7.13
+    },
+    {
+      "id": "hint-letter-b",
+      "file": "hint-letter-b.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "hint-picture-b",
+      "file": "hint-picture-b.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "correct-b",
+      "file": "correct-b.mp3",
+      "bytes": 20734,
+      "durationSeconds": 3.45
+    },
+    {
+      "id": "reward-b",
+      "file": "reward-b.mp3",
+      "bytes": 25906,
+      "durationSeconds": 4.31
+    },
+    {
+      "id": "word-c",
+      "file": "word-c.mp3",
+      "bytes": 7098,
+      "durationSeconds": 1.18
+    },
+    {
+      "id": "letter-c",
+      "file": "letter-c.mp3",
+      "bytes": 7255,
+      "durationSeconds": 1.2
+    },
+    {
+      "id": "find-c",
+      "file": "find-c.mp3",
+      "bytes": 29981,
+      "durationSeconds": 4.99
+    },
+    {
+      "id": "match-c",
+      "file": "match-c.mp3",
+      "bytes": 24809,
+      "durationSeconds": 4.13
+    },
+    {
+      "id": "trace-c",
+      "file": "trace-c.mp3",
+      "bytes": 41109,
+      "durationSeconds": 6.84
+    },
+    {
+      "id": "hint-letter-c",
+      "file": "hint-letter-c.mp3",
+      "bytes": 24182,
+      "durationSeconds": 4.02
+    },
+    {
+      "id": "hint-picture-c",
+      "file": "hint-picture-c.mp3",
+      "bytes": 26376,
+      "durationSeconds": 4.39
+    },
+    {
+      "id": "correct-c",
+      "file": "correct-c.mp3",
+      "bytes": 22144,
+      "durationSeconds": 3.68
+    },
+    {
+      "id": "reward-c",
+      "file": "reward-c.mp3",
+      "bytes": 26533,
+      "durationSeconds": 4.41
+    },
+    {
+      "id": "word-c-caron",
+      "file": "word-c-caron.mp3",
+      "bytes": 6157,
+      "durationSeconds": 1.02
+    },
+    {
+      "id": "letter-c-caron",
+      "file": "letter-c-caron.mp3",
+      "bytes": 6471,
+      "durationSeconds": 1.07
+    },
+    {
+      "id": "find-c-caron",
+      "file": "find-c-caron.mp3",
+      "bytes": 28727,
+      "durationSeconds": 4.78
+    },
+    {
+      "id": "match-c-caron",
+      "file": "match-c-caron.mp3",
+      "bytes": 23868,
+      "durationSeconds": 3.97
+    },
+    {
+      "id": "trace-c-caron",
+      "file": "trace-c-caron.mp3",
+      "bytes": 57410,
+      "durationSeconds": 9.56
+    },
+    {
+      "id": "hint-letter-c-caron",
+      "file": "hint-letter-c-caron.mp3",
+      "bytes": 24025,
+      "durationSeconds": 4
+    },
+    {
+      "id": "hint-picture-c-caron",
+      "file": "hint-picture-c-caron.mp3",
+      "bytes": 26063,
+      "durationSeconds": 4.34
+    },
+    {
+      "id": "correct-c-caron",
+      "file": "correct-c-caron.mp3",
+      "bytes": 22301,
+      "durationSeconds": 3.71
+    },
+    {
+      "id": "reward-c-caron",
+      "file": "reward-c-caron.mp3",
+      "bytes": 27944,
+      "durationSeconds": 4.65
+    },
+    {
+      "id": "word-d",
+      "file": "word-d.mp3",
+      "bytes": 7568,
+      "durationSeconds": 1.25
+    },
+    {
+      "id": "letter-d",
+      "file": "letter-d.mp3",
+      "bytes": 7255,
+      "durationSeconds": 1.2
+    },
+    {
+      "id": "find-d",
+      "file": "find-d.mp3",
+      "bytes": 31548,
+      "durationSeconds": 5.25
+    },
+    {
+      "id": "match-d",
+      "file": "match-d.mp3",
+      "bytes": 22144,
+      "durationSeconds": 3.68
+    },
+    {
+      "id": "trace-d",
+      "file": "trace-d.mp3",
+      "bytes": 43774,
+      "durationSeconds": 7.29
+    },
+    {
+      "id": "hint-letter-d",
+      "file": "hint-letter-d.mp3",
+      "bytes": 24339,
+      "durationSeconds": 4.05
+    },
+    {
+      "id": "hint-picture-d",
+      "file": "hint-picture-d.mp3",
+      "bytes": 29668,
+      "durationSeconds": 4.94
+    },
+    {
+      "id": "correct-d",
+      "file": "correct-d.mp3",
+      "bytes": 24025,
+      "durationSeconds": 4
+    },
+    {
+      "id": "reward-d",
+      "file": "reward-d.mp3",
+      "bytes": 28100,
+      "durationSeconds": 4.68
+    },
+    {
+      "id": "word-e",
+      "file": "word-e.mp3",
+      "bytes": 6471,
+      "durationSeconds": 1.07
+    },
+    {
+      "id": "letter-e",
+      "file": "letter-e.mp3",
+      "bytes": 7098,
+      "durationSeconds": 1.18
+    },
+    {
+      "id": "find-e",
+      "file": "find-e.mp3",
+      "bytes": 27787,
+      "durationSeconds": 4.62
+    },
+    {
+      "id": "match-e",
+      "file": "match-e.mp3",
+      "bytes": 22615,
+      "durationSeconds": 3.76
+    },
+    {
+      "id": "trace-e",
+      "file": "trace-e.mp3",
+      "bytes": 39542,
+      "durationSeconds": 6.58
+    },
+    {
+      "id": "hint-letter-e",
+      "file": "hint-letter-e.mp3",
+      "bytes": 22615,
+      "durationSeconds": 3.76
+    },
+    {
+      "id": "hint-picture-e",
+      "file": "hint-picture-e.mp3",
+      "bytes": 27944,
+      "durationSeconds": 4.65
+    },
+    {
+      "id": "correct-e",
+      "file": "correct-e.mp3",
+      "bytes": 23085,
+      "durationSeconds": 3.84
+    },
+    {
+      "id": "reward-e",
+      "file": "reward-e.mp3",
+      "bytes": 26063,
+      "durationSeconds": 4.34
+    },
+    {
+      "id": "word-f",
+      "file": "word-f.mp3",
+      "bytes": 6628,
+      "durationSeconds": 1.1
+    },
+    {
+      "id": "letter-f",
+      "file": "letter-f.mp3",
+      "bytes": 8822,
+      "durationSeconds": 1.46
+    },
+    {
+      "id": "find-f",
+      "file": "find-f.mp3",
+      "bytes": 30451,
+      "durationSeconds": 5.07
+    },
+    {
+      "id": "match-f",
+      "file": "match-f.mp3",
+      "bytes": 23398,
+      "durationSeconds": 3.89
+    },
+    {
+      "id": "trace-f",
+      "file": "trace-f.mp3",
+      "bytes": 42833,
+      "durationSeconds": 7.13
+    },
+    {
+      "id": "hint-letter-f",
+      "file": "hint-letter-f.mp3",
+      "bytes": 24966,
+      "durationSeconds": 4.15
+    },
+    {
+      "id": "hint-picture-f",
+      "file": "hint-picture-f.mp3",
+      "bytes": 28257,
+      "durationSeconds": 4.7
+    },
+    {
+      "id": "correct-f",
+      "file": "correct-f.mp3",
+      "bytes": 24652,
+      "durationSeconds": 4.1
+    },
+    {
+      "id": "reward-f",
+      "file": "reward-f.mp3",
+      "bytes": 26533,
+      "durationSeconds": 4.41
+    },
+    {
+      "id": "word-g",
+      "file": "word-g.mp3",
+      "bytes": 6941,
+      "durationSeconds": 1.15
+    },
+    {
+      "id": "letter-g",
+      "file": "letter-g.mp3",
+      "bytes": 7725,
+      "durationSeconds": 1.28
+    },
+    {
+      "id": "find-g",
+      "file": "find-g.mp3",
+      "bytes": 26846,
+      "durationSeconds": 4.47
+    },
+    {
+      "id": "match-g",
+      "file": "match-g.mp3",
+      "bytes": 22615,
+      "durationSeconds": 3.76
+    },
+    {
+      "id": "trace-g",
+      "file": "trace-g.mp3",
+      "bytes": 44087,
+      "durationSeconds": 7.34
+    },
+    {
+      "id": "hint-letter-g",
+      "file": "hint-letter-g.mp3",
+      "bytes": 26063,
+      "durationSeconds": 4.34
+    },
+    {
+      "id": "hint-picture-g",
+      "file": "hint-picture-g.mp3",
+      "bytes": 28257,
+      "durationSeconds": 4.7
+    },
+    {
+      "id": "correct-g",
+      "file": "correct-g.mp3",
+      "bytes": 21204,
+      "durationSeconds": 3.53
+    },
+    {
+      "id": "reward-g",
+      "file": "reward-g.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "word-h",
+      "file": "word-h.mp3",
+      "bytes": 5374,
+      "durationSeconds": 0.89
+    },
+    {
+      "id": "letter-h",
+      "file": "letter-h.mp3",
+      "bytes": 6941,
+      "durationSeconds": 1.15
+    },
+    {
+      "id": "find-h",
+      "file": "find-h.mp3",
+      "bytes": 28100,
+      "durationSeconds": 4.68
+    },
+    {
+      "id": "match-h",
+      "file": "match-h.mp3",
+      "bytes": 23241,
+      "durationSeconds": 3.87
+    },
+    {
+      "id": "trace-h",
+      "file": "trace-h.mp3",
+      "bytes": 42677,
+      "durationSeconds": 7.11
+    },
+    {
+      "id": "hint-letter-h",
+      "file": "hint-letter-h.mp3",
+      "bytes": 23555,
+      "durationSeconds": 3.92
+    },
+    {
+      "id": "hint-picture-h",
+      "file": "hint-picture-h.mp3",
+      "bytes": 26219,
+      "durationSeconds": 4.36
+    },
+    {
+      "id": "correct-h",
+      "file": "correct-h.mp3",
+      "bytes": 21517,
+      "durationSeconds": 3.58
+    },
+    {
+      "id": "reward-h",
+      "file": "reward-h.mp3",
+      "bytes": 28257,
+      "durationSeconds": 4.7
+    },
+    {
+      "id": "word-i",
+      "file": "word-i.mp3",
+      "bytes": 5687,
+      "durationSeconds": 0.94
+    },
+    {
+      "id": "letter-i",
+      "file": "letter-i.mp3",
+      "bytes": 7411,
+      "durationSeconds": 1.23
+    },
+    {
+      "id": "find-i",
+      "file": "find-i.mp3",
+      "bytes": 28727,
+      "durationSeconds": 4.78
+    },
+    {
+      "id": "match-i",
+      "file": "match-i.mp3",
+      "bytes": 22615,
+      "durationSeconds": 3.76
+    },
+    {
+      "id": "trace-i",
+      "file": "trace-i.mp3",
+      "bytes": 35780,
+      "durationSeconds": 5.96
+    },
+    {
+      "id": "hint-letter-i",
+      "file": "hint-letter-i.mp3",
+      "bytes": 23241,
+      "durationSeconds": 3.87
+    },
+    {
+      "id": "hint-picture-i",
+      "file": "hint-picture-i.mp3",
+      "bytes": 26063,
+      "durationSeconds": 4.34
+    },
+    {
+      "id": "correct-i",
+      "file": "correct-i.mp3",
+      "bytes": 21674,
+      "durationSeconds": 3.6
+    },
+    {
+      "id": "reward-i",
+      "file": "reward-i.mp3",
+      "bytes": 25749,
+      "durationSeconds": 4.28
+    },
+    {
+      "id": "word-j",
+      "file": "word-j.mp3",
+      "bytes": 6628,
+      "durationSeconds": 1.1
+    },
+    {
+      "id": "letter-j",
+      "file": "letter-j.mp3",
+      "bytes": 7725,
+      "durationSeconds": 1.28
+    },
+    {
+      "id": "find-j",
+      "file": "find-j.mp3",
+      "bytes": 31392,
+      "durationSeconds": 5.22
+    },
+    {
+      "id": "match-j",
+      "file": "match-j.mp3",
+      "bytes": 24025,
+      "durationSeconds": 4
+    },
+    {
+      "id": "trace-j",
+      "file": "trace-j.mp3",
+      "bytes": 43304,
+      "durationSeconds": 7.21
+    },
+    {
+      "id": "hint-letter-j",
+      "file": "hint-letter-j.mp3",
+      "bytes": 23712,
+      "durationSeconds": 3.94
+    },
+    {
+      "id": "hint-picture-j",
+      "file": "hint-picture-j.mp3",
+      "bytes": 32332,
+      "durationSeconds": 5.38
+    },
+    {
+      "id": "correct-j",
+      "file": "correct-j.mp3",
+      "bytes": 23085,
+      "durationSeconds": 3.84
+    },
+    {
+      "id": "reward-j",
+      "file": "reward-j.mp3",
+      "bytes": 27630,
+      "durationSeconds": 4.6
+    },
+    {
+      "id": "word-k",
+      "file": "word-k.mp3",
+      "bytes": 5530,
+      "durationSeconds": 0.91
+    },
+    {
+      "id": "letter-k",
+      "file": "letter-k.mp3",
+      "bytes": 6784,
+      "durationSeconds": 1.12
+    },
+    {
+      "id": "find-k",
+      "file": "find-k.mp3",
+      "bytes": 29511,
+      "durationSeconds": 4.91
+    },
+    {
+      "id": "match-k",
+      "file": "match-k.mp3",
+      "bytes": 22928,
+      "durationSeconds": 3.81
+    },
+    {
+      "id": "trace-k",
+      "file": "trace-k.mp3",
+      "bytes": 44401,
+      "durationSeconds": 7.39
+    },
+    {
+      "id": "hint-letter-k",
+      "file": "hint-letter-k.mp3",
+      "bytes": 24809,
+      "durationSeconds": 4.13
+    },
+    {
+      "id": "hint-picture-k",
+      "file": "hint-picture-k.mp3",
+      "bytes": 27787,
+      "durationSeconds": 4.62
+    },
+    {
+      "id": "correct-k",
+      "file": "correct-k.mp3",
+      "bytes": 20734,
+      "durationSeconds": 3.45
+    },
+    {
+      "id": "reward-k",
+      "file": "reward-k.mp3",
+      "bytes": 24966,
+      "durationSeconds": 4.15
+    },
+    {
+      "id": "word-l",
+      "file": "word-l.mp3",
+      "bytes": 6314,
+      "durationSeconds": 1.04
+    },
+    {
+      "id": "letter-l",
+      "file": "letter-l.mp3",
+      "bytes": 8822,
+      "durationSeconds": 1.46
+    },
+    {
+      "id": "find-l",
+      "file": "find-l.mp3",
+      "bytes": 28727,
+      "durationSeconds": 4.78
+    },
+    {
+      "id": "match-l",
+      "file": "match-l.mp3",
+      "bytes": 23398,
+      "durationSeconds": 3.89
+    },
+    {
+      "id": "trace-l",
+      "file": "trace-l.mp3",
+      "bytes": 41266,
+      "durationSeconds": 6.87
+    },
+    {
+      "id": "hint-letter-l",
+      "file": "hint-letter-l.mp3",
+      "bytes": 26219,
+      "durationSeconds": 4.36
+    },
+    {
+      "id": "hint-picture-l",
+      "file": "hint-picture-l.mp3",
+      "bytes": 26219,
+      "durationSeconds": 4.36
+    },
+    {
+      "id": "correct-l",
+      "file": "correct-l.mp3",
+      "bytes": 20890,
+      "durationSeconds": 3.47
+    },
+    {
+      "id": "reward-l",
+      "file": "reward-l.mp3",
+      "bytes": 25593,
+      "durationSeconds": 4.26
+    },
+    {
+      "id": "word-m",
+      "file": "word-m.mp3",
+      "bytes": 6157,
+      "durationSeconds": 1.02
+    },
+    {
+      "id": "letter-m",
+      "file": "letter-m.mp3",
+      "bytes": 7725,
+      "durationSeconds": 1.28
+    },
+    {
+      "id": "find-m",
+      "file": "find-m.mp3",
+      "bytes": 28570,
+      "durationSeconds": 4.75
+    },
+    {
+      "id": "match-m",
+      "file": "match-m.mp3",
+      "bytes": 23868,
+      "durationSeconds": 3.97
+    },
+    {
+      "id": "trace-m",
+      "file": "trace-m.mp3",
+      "bytes": 44557,
+      "durationSeconds": 7.42
+    },
+    {
+      "id": "hint-letter-m",
+      "file": "hint-letter-m.mp3",
+      "bytes": 23398,
+      "durationSeconds": 3.89
+    },
+    {
+      "id": "hint-picture-m",
+      "file": "hint-picture-m.mp3",
+      "bytes": 27473,
+      "durationSeconds": 4.57
+    },
+    {
+      "id": "correct-m",
+      "file": "correct-m.mp3",
+      "bytes": 23712,
+      "durationSeconds": 3.94
+    },
+    {
+      "id": "reward-m",
+      "file": "reward-m.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "word-n",
+      "file": "word-n.mp3",
+      "bytes": 7411,
+      "durationSeconds": 1.23
+    },
+    {
+      "id": "letter-n",
+      "file": "letter-n.mp3",
+      "bytes": 8979,
+      "durationSeconds": 1.49
+    },
+    {
+      "id": "find-n",
+      "file": "find-n.mp3",
+      "bytes": 29197,
+      "durationSeconds": 4.86
+    },
+    {
+      "id": "match-n",
+      "file": "match-n.mp3",
+      "bytes": 23398,
+      "durationSeconds": 3.89
+    },
+    {
+      "id": "trace-n",
+      "file": "trace-n.mp3",
+      "bytes": 43460,
+      "durationSeconds": 7.24
+    },
+    {
+      "id": "hint-letter-n",
+      "file": "hint-letter-n.mp3",
+      "bytes": 25593,
+      "durationSeconds": 4.26
+    },
+    {
+      "id": "hint-picture-n",
+      "file": "hint-picture-n.mp3",
+      "bytes": 28100,
+      "durationSeconds": 4.68
+    },
+    {
+      "id": "correct-n",
+      "file": "correct-n.mp3",
+      "bytes": 23241,
+      "durationSeconds": 3.87
+    },
+    {
+      "id": "reward-n",
+      "file": "reward-n.mp3",
+      "bytes": 27003,
+      "durationSeconds": 4.49
+    },
+    {
+      "id": "word-o",
+      "file": "word-o.mp3",
+      "bytes": 6471,
+      "durationSeconds": 1.07
+    },
+    {
+      "id": "letter-o",
+      "file": "letter-o.mp3",
+      "bytes": 8195,
+      "durationSeconds": 1.36
+    },
+    {
+      "id": "find-o",
+      "file": "find-o.mp3",
+      "bytes": 26846,
+      "durationSeconds": 4.47
+    },
+    {
+      "id": "match-o",
+      "file": "match-o.mp3",
+      "bytes": 22615,
+      "durationSeconds": 3.76
+    },
+    {
+      "id": "trace-o",
+      "file": "trace-o.mp3",
+      "bytes": 41579,
+      "durationSeconds": 6.92
+    },
+    {
+      "id": "hint-letter-o",
+      "file": "hint-letter-o.mp3",
+      "bytes": 23555,
+      "durationSeconds": 3.92
+    },
+    {
+      "id": "hint-picture-o",
+      "file": "hint-picture-o.mp3",
+      "bytes": 26063,
+      "durationSeconds": 4.34
+    },
+    {
+      "id": "correct-o",
+      "file": "correct-o.mp3",
+      "bytes": 21204,
+      "durationSeconds": 3.53
+    },
+    {
+      "id": "reward-o",
+      "file": "reward-o.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "word-p",
+      "file": "word-p.mp3",
+      "bytes": 4904,
+      "durationSeconds": 0.81
+    },
+    {
+      "id": "letter-p",
+      "file": "letter-p.mp3",
+      "bytes": 6784,
+      "durationSeconds": 1.12
+    },
+    {
+      "id": "find-p",
+      "file": "find-p.mp3",
+      "bytes": 27160,
+      "durationSeconds": 4.52
+    },
+    {
+      "id": "match-p",
+      "file": "match-p.mp3",
+      "bytes": 23868,
+      "durationSeconds": 3.97
+    },
+    {
+      "id": "trace-p",
+      "file": "trace-p.mp3",
+      "bytes": 44244,
+      "durationSeconds": 7.37
+    },
+    {
+      "id": "hint-letter-p",
+      "file": "hint-letter-p.mp3",
+      "bytes": 25122,
+      "durationSeconds": 4.18
+    },
+    {
+      "id": "hint-picture-p",
+      "file": "hint-picture-p.mp3",
+      "bytes": 27787,
+      "durationSeconds": 4.62
+    },
+    {
+      "id": "correct-p",
+      "file": "correct-p.mp3",
+      "bytes": 19793,
+      "durationSeconds": 3.29
+    },
+    {
+      "id": "reward-p",
+      "file": "reward-p.mp3",
+      "bytes": 24025,
+      "durationSeconds": 4
+    },
+    {
+      "id": "word-r",
+      "file": "word-r.mp3",
+      "bytes": 5217,
+      "durationSeconds": 0.86
+    },
+    {
+      "id": "letter-r",
+      "file": "letter-r.mp3",
+      "bytes": 8195,
+      "durationSeconds": 1.36
+    },
+    {
+      "id": "find-r",
+      "file": "find-r.mp3",
+      "bytes": 26846,
+      "durationSeconds": 4.47
+    },
+    {
+      "id": "match-r",
+      "file": "match-r.mp3",
+      "bytes": 23085,
+      "durationSeconds": 3.84
+    },
+    {
+      "id": "trace-r",
+      "file": "trace-r.mp3",
+      "bytes": 44871,
+      "durationSeconds": 7.47
+    },
+    {
+      "id": "hint-letter-r",
+      "file": "hint-letter-r.mp3",
+      "bytes": 26219,
+      "durationSeconds": 4.36
+    },
+    {
+      "id": "hint-picture-r",
+      "file": "hint-picture-r.mp3",
+      "bytes": 27160,
+      "durationSeconds": 4.52
+    },
+    {
+      "id": "correct-r",
+      "file": "correct-r.mp3",
+      "bytes": 22144,
+      "durationSeconds": 3.68
+    },
+    {
+      "id": "reward-r",
+      "file": "reward-r.mp3",
+      "bytes": 26219,
+      "durationSeconds": 4.36
+    },
+    {
+      "id": "word-s",
+      "file": "word-s.mp3",
+      "bytes": 5530,
+      "durationSeconds": 0.91
+    },
+    {
+      "id": "letter-s",
+      "file": "letter-s.mp3",
+      "bytes": 7725,
+      "durationSeconds": 1.28
+    },
+    {
+      "id": "find-s",
+      "file": "find-s.mp3",
+      "bytes": 28414,
+      "durationSeconds": 4.73
+    },
+    {
+      "id": "match-s",
+      "file": "match-s.mp3",
+      "bytes": 22771,
+      "durationSeconds": 3.79
+    },
+    {
+      "id": "trace-s",
+      "file": "trace-s.mp3",
+      "bytes": 44401,
+      "durationSeconds": 7.39
+    },
+    {
+      "id": "hint-letter-s",
+      "file": "hint-letter-s.mp3",
+      "bytes": 28100,
+      "durationSeconds": 4.68
+    },
+    {
+      "id": "hint-picture-s",
+      "file": "hint-picture-s.mp3",
+      "bytes": 29041,
+      "durationSeconds": 4.83
+    },
+    {
+      "id": "correct-s",
+      "file": "correct-s.mp3",
+      "bytes": 23241,
+      "durationSeconds": 3.87
+    },
+    {
+      "id": "reward-s",
+      "file": "reward-s.mp3",
+      "bytes": 27317,
+      "durationSeconds": 4.55
+    },
+    {
+      "id": "word-s-caron",
+      "file": "word-s-caron.mp3",
+      "bytes": 5844,
+      "durationSeconds": 0.97
+    },
+    {
+      "id": "letter-s-caron",
+      "file": "letter-s-caron.mp3",
+      "bytes": 8038,
+      "durationSeconds": 1.33
+    },
+    {
+      "id": "find-s-caron",
+      "file": "find-s-caron.mp3",
+      "bytes": 27787,
+      "durationSeconds": 4.62
+    },
+    {
+      "id": "match-s-caron",
+      "file": "match-s-caron.mp3",
+      "bytes": 22144,
+      "durationSeconds": 3.68
+    },
+    {
+      "id": "trace-s-caron",
+      "file": "trace-s-caron.mp3",
+      "bytes": 56469,
+      "durationSeconds": 9.4
+    },
+    {
+      "id": "hint-letter-s-caron",
+      "file": "hint-letter-s-caron.mp3",
+      "bytes": 24966,
+      "durationSeconds": 4.15
+    },
+    {
+      "id": "hint-picture-s-caron",
+      "file": "hint-picture-s-caron.mp3",
+      "bytes": 31235,
+      "durationSeconds": 5.2
+    },
+    {
+      "id": "correct-s-caron",
+      "file": "correct-s-caron.mp3",
+      "bytes": 20577,
+      "durationSeconds": 3.42
+    },
+    {
+      "id": "reward-s-caron",
+      "file": "reward-s-caron.mp3",
+      "bytes": 24966,
+      "durationSeconds": 4.15
+    },
+    {
+      "id": "word-t",
+      "file": "word-t.mp3",
+      "bytes": 4590,
+      "durationSeconds": 0.76
+    },
+    {
+      "id": "letter-t",
+      "file": "letter-t.mp3",
+      "bytes": 8352,
+      "durationSeconds": 1.38
+    },
+    {
+      "id": "find-t",
+      "file": "find-t.mp3",
+      "bytes": 25593,
+      "durationSeconds": 4.26
+    },
+    {
+      "id": "match-t",
+      "file": "match-t.mp3",
+      "bytes": 22301,
+      "durationSeconds": 3.71
+    },
+    {
+      "id": "trace-t",
+      "file": "trace-t.mp3",
+      "bytes": 41423,
+      "durationSeconds": 6.9
+    },
+    {
+      "id": "hint-letter-t",
+      "file": "hint-letter-t.mp3",
+      "bytes": 23555,
+      "durationSeconds": 3.92
+    },
+    {
+      "id": "hint-picture-t",
+      "file": "hint-picture-t.mp3",
+      "bytes": 27630,
+      "durationSeconds": 4.6
+    },
+    {
+      "id": "correct-t",
+      "file": "correct-t.mp3",
+      "bytes": 22458,
+      "durationSeconds": 3.74
+    },
+    {
+      "id": "reward-t",
+      "file": "reward-t.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "word-u",
+      "file": "word-u.mp3",
+      "bytes": 6157,
+      "durationSeconds": 1.02
+    },
+    {
+      "id": "letter-u",
+      "file": "letter-u.mp3",
+      "bytes": 7568,
+      "durationSeconds": 1.25
+    },
+    {
+      "id": "find-u",
+      "file": "find-u.mp3",
+      "bytes": 28727,
+      "durationSeconds": 4.78
+    },
+    {
+      "id": "match-u",
+      "file": "match-u.mp3",
+      "bytes": 22458,
+      "durationSeconds": 3.74
+    },
+    {
+      "id": "trace-u",
+      "file": "trace-u.mp3",
+      "bytes": 39385,
+      "durationSeconds": 6.56
+    },
+    {
+      "id": "hint-letter-u",
+      "file": "hint-letter-u.mp3",
+      "bytes": 23555,
+      "durationSeconds": 3.92
+    },
+    {
+      "id": "hint-picture-u",
+      "file": "hint-picture-u.mp3",
+      "bytes": 26846,
+      "durationSeconds": 4.47
+    },
+    {
+      "id": "correct-u",
+      "file": "correct-u.mp3",
+      "bytes": 22771,
+      "durationSeconds": 3.79
+    },
+    {
+      "id": "reward-u",
+      "file": "reward-u.mp3",
+      "bytes": 23555,
+      "durationSeconds": 3.92
+    },
+    {
+      "id": "word-v",
+      "file": "word-v.mp3",
+      "bytes": 5374,
+      "durationSeconds": 0.89
+    },
+    {
+      "id": "letter-v",
+      "file": "letter-v.mp3",
+      "bytes": 7725,
+      "durationSeconds": 1.28
+    },
+    {
+      "id": "find-v",
+      "file": "find-v.mp3",
+      "bytes": 28257,
+      "durationSeconds": 4.7
+    },
+    {
+      "id": "match-v",
+      "file": "match-v.mp3",
+      "bytes": 25279,
+      "durationSeconds": 4.21
+    },
+    {
+      "id": "trace-v",
+      "file": "trace-v.mp3",
+      "bytes": 35310,
+      "durationSeconds": 5.88
+    },
+    {
+      "id": "hint-letter-v",
+      "file": "hint-letter-v.mp3",
+      "bytes": 23398,
+      "durationSeconds": 3.89
+    },
+    {
+      "id": "hint-picture-v",
+      "file": "hint-picture-v.mp3",
+      "bytes": 26846,
+      "durationSeconds": 4.47
+    },
+    {
+      "id": "correct-v",
+      "file": "correct-v.mp3",
+      "bytes": 20890,
+      "durationSeconds": 3.47
+    },
+    {
+      "id": "reward-v",
+      "file": "reward-v.mp3",
+      "bytes": 25906,
+      "durationSeconds": 4.31
+    },
+    {
+      "id": "word-z",
+      "file": "word-z.mp3",
+      "bytes": 6001,
+      "durationSeconds": 0.99
+    },
+    {
+      "id": "letter-z",
+      "file": "letter-z.mp3",
+      "bytes": 7255,
+      "durationSeconds": 1.2
+    },
+    {
+      "id": "find-z",
+      "file": "find-z.mp3",
+      "bytes": 31078,
+      "durationSeconds": 5.17
+    },
+    {
+      "id": "match-z",
+      "file": "match-z.mp3",
+      "bytes": 22301,
+      "durationSeconds": 3.71
+    },
+    {
+      "id": "trace-z",
+      "file": "trace-z.mp3",
+      "bytes": 42990,
+      "durationSeconds": 7.16
+    },
+    {
+      "id": "hint-letter-z",
+      "file": "hint-letter-z.mp3",
+      "bytes": 25122,
+      "durationSeconds": 4.18
+    },
+    {
+      "id": "hint-picture-z",
+      "file": "hint-picture-z.mp3",
+      "bytes": 27630,
+      "durationSeconds": 4.6
+    },
+    {
+      "id": "correct-z",
+      "file": "correct-z.mp3",
+      "bytes": 23085,
+      "durationSeconds": 3.84
+    },
+    {
+      "id": "reward-z",
+      "file": "reward-z.mp3",
+      "bytes": 25906,
+      "durationSeconds": 4.31
+    },
+    {
+      "id": "word-z-caron",
+      "file": "word-z-caron.mp3",
+      "bytes": 5060,
+      "durationSeconds": 0.84
+    },
+    {
+      "id": "letter-z-caron",
+      "file": "letter-z-caron.mp3",
+      "bytes": 7725,
+      "durationSeconds": 1.28
+    },
+    {
+      "id": "find-z-caron",
+      "file": "find-z-caron.mp3",
+      "bytes": 27473,
+      "durationSeconds": 4.57
+    },
+    {
+      "id": "match-z-caron",
+      "file": "match-z-caron.mp3",
+      "bytes": 22144,
+      "durationSeconds": 3.68
+    },
+    {
+      "id": "trace-z-caron",
+      "file": "trace-z-caron.mp3",
+      "bytes": 56626,
+      "durationSeconds": 9.43
+    },
+    {
+      "id": "hint-letter-z-caron",
+      "file": "hint-letter-z-caron.mp3",
+      "bytes": 24809,
+      "durationSeconds": 4.13
+    },
+    {
+      "id": "hint-picture-z-caron",
+      "file": "hint-picture-z-caron.mp3",
+      "bytes": 26690,
+      "durationSeconds": 4.44
+    },
+    {
+      "id": "correct-z-caron",
+      "file": "correct-z-caron.mp3",
+      "bytes": 23555,
+      "durationSeconds": 3.92
+    },
+    {
+      "id": "reward-z-caron",
+      "file": "reward-z-caron.mp3",
+      "bytes": 27317,
+      "durationSeconds": 4.55
+    }
+  ]
+}

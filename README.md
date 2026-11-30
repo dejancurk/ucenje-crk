@@ -41,12 +41,17 @@ Brskalniški testi na Windows uporabljajo nameščeni Microsoft Edge; drugje pre
 - Napačni odgovori ne odvzemajo nagrad. Miniigre pomagajo z namigi in prilagajanjem možnosti; zahtevnost naslednjih vaj sledi prejšnjim poskusom.
 - Napredek se shranjuje v `localStorage`, ključ `sovicin-vrtec-v1`. Ni sinhronizacije med napravami. Brisanje podatkov brskalnika izbriše napredek.
 - Kotiček za odrasle ima preprosto računsko oviro, ne varnostnega preverjanja identitete. Pregled ni strokovna ocena otrokovega znanja.
-- Izgovarjava zahteva slovenski sistemski glas Web Speech API. Če ga ni, aplikacija ne uporablja tujega glasu in deluje slikovno. Namestitev slovenskih glasov je odvisna od platforme. Govor posameznih črk je lahko ime črke, ne izoliran fonetični glas.
-- Učinki so lokalno ustvarjeni z Web Audio. Sistemski govorni servis lahko uporablja omrežje; aplikacija ne snema mikrofona in ne pošilja osebnih podatkov.
-- Govor je upočasnjen na hitrost 0,75. Veliki tiskani gumbi, slikovne naloge, govorna navodila in kazalna ročica vodijo nebralce; prikaz malih črk v naprednejšem spominu ostane pravilen.
+- Igra vsebuje 248 slovenskih zvočnih datotek MP3 za besede, črke, navodila, pohvale in pomoč. Deluje tudi, ko Android nima slovenskega sistemskega glasu. Posnetki se prenašajo z istega naslova kot igra, sproti in ne vsi ob zagonu.
+- Govor je sintetično ustvarjen lokalno s Piperjem in slovenskim glasom Artur, z upočasnjenim tempom. Govor črk je ime črke, ne zagotovljen izolirani fonetični glas. Izvor in licenca sta zapisana v `public/audio/sl/credits.md`, velikosti in trajanja posnetkov pa v `manifest.json` v isti mapi.
+- Za prvi prenos posameznega posnetka je potrebna povezava. Prvi dotik odklene predvajanje; če brskalnik zvok blokira, ga ponovite z dotikom sovice ali zvočnika. Utišanje in prehod na drug zaslon ustavita prejšnji govor. Ob napaki prenosa sovica pokaže znak za ponovitev.
+- Učinki so lokalno ustvarjeni z Web Audio. Za predvajanje MP3 ni zunanje govorne storitve, API ključa ali mikrofona; aplikacija ne snema otroka. Veliki tiskani gumbi, slikovne naloge, govorna navodila in kazalna ročica vodijo nebralce; male črke v naprednejšem spominu ostanejo pravilne.
 - Otroški zasloni nimajo sloganov ali razlagalnih odstavkov: glavni trikotnik začne igro, kartice prikazujejo slikovne primere miniiger, zvočnik ob vsaki kartici pa razloži pravila brez začetka kroga. Sovica ponovi navodilo trenutnega zaslona in vizualno označi mesto za dotik. Klik na govorno pomoč izrecno vklopi zvok, če je bil izklopljen.
 - Brez povezave je po nalaganju možna uporaba že naloženega zaslona; namestljiv način PWA in zagotovljen zagon brez povezave nista vključena.
 
 ## Razdelitev dela
 
 Tri vzporedne naloge z modelom GPT-6 Luna High: oblikovanje in SVG ilustracije; miniigre; slovenska vsebina in zvok. Integrator povezuje navigacijo, seanse, shranjevanje in pregled. Ločen pregled kakovosti preveri končno integracijo.
+
+## Posodabljanje posnetkov
+
+Vsa izgovorjena besedila so navedena v `src/speech-catalog.js`; testi preverijo, da ima vsako svoj MP3. Spreminjanje govornega besedila zahteva tudi ponovno pripravo pripadajočega posnetka. Skripta `scripts/generate-audio.mjs` uporablja lokalna orodja in model v začasni mapi; model in izvršne datoteke niso del spletne igre. Običajni zagon, gradnja in GitHub Actions potrebujejo samo že pripravljene posnetke, brez sintetiziranja glasu ali dodatnih računov.

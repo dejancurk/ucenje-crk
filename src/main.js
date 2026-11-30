@@ -5,7 +5,7 @@ import './child-ui.css';
 import './picture-ui.css';
 import { LETTERS, STICKERS, MODES, GROUPS } from './content.js';
 import { owlSvg, gardenSvg } from './art.js';
-import { speak, playTone, setMuted, hasSlovenianVoice, stopAudio } from './audio.js';
+import { speak, playTone, setMuted, hasBundledAudio, unlockAudio, stopAudio, onAudioState, audioStatus } from './audio.js';
 import { mountGame } from './games.js';
 import { freshState, readState, writeState, recordRound, finishSession, groupUnlocked, levelFor } from './state.js';
 
@@ -34,7 +34,7 @@ function header(route) {
   return `<header class="site-header"><a class="brand" href="#home" aria-label="Sovičin črkovni vrtec – domov">${owlSvg('brand-owl')}<span class="brand-copy"><strong>Sovičin <span>črkovni vrtec</span></strong></span></a><nav class="main-nav" aria-label="Glavna navigacija">${[['home','Domov','home'],['letters','Črke','letters'],['stickers','Nalepke','stickers']].map(([id,label,icon])=>`<button class="nav-button ${route===id?'is-active':''}" data-nav="${id}" ${route===id?'aria-current="page"':''}>${icons[icon]}<span>${label}</span></button>`).join('')}</nav><div class="header-actions"><button class="icon-button" data-action="mute" aria-label="${state.muted?'Vklopi zvok':'Izklopi zvok'}" aria-pressed="${!state.muted}">${icons[state.muted?'muted':'sound']}</button><button class="parents-button" data-action="parents" aria-label="Kotiček za odrasle">${icons.lock}</button></div></header>`;
 }
 function owlHelp(context = 'page') {
-  return `<button class="owl-help" data-help="${context}" aria-label="Sovica, pokaži in povej, kaj naj naredim">${owlSvg('small-owl')}<span aria-hidden="true">🔊</span>${!hasSlovenianVoice()?'<span class="voice-unavailable" aria-hidden="true">!</span>':''}</button>`;
+  return `<button class="owl-help" data-help="${context}" aria-label="Sovica, pokaži in povej, kaj naj naredim">${owlSvg('small-owl')}<span data-voice-icon aria-hidden="true">🔊</span></button>`;
 }
 const modeLabels = {find:'POIŠČI',match:'POVEŽI',sound:'POSLUŠAJ',trace:'NARIŠI',memory:'SPOMIN'};
 function modeDemo(id) {
@@ -64,7 +64,11 @@ function stickersPage() {
   return `<div class="picture-page-heading"><h1>🌟 NALEPKE <span class="pill" aria-label="${state.stickers.length} od ${STICKERS.length} nalepk">${state.stickers.length} / ${STICKERS.length}</span></h1>${owlHelp()}</div><div class="sticker-grid">${STICKERS.map(s=>{const earned=state.stickers.includes(s.id);return `<div class="sticker-card ${earned?'is-earned':'is-unearned'}" style="--sticker-color:${s.color}" role="img" aria-label="${earned?s.name:'Zaklenjena nalepka'}"><span class="sticker-art" aria-hidden="true">${s.emoji}</span><span class="sticker-seal" aria-hidden="true">${earned?'✓':'🔒'}</span></div>`;}).join('')}</div><div class="album-cta"><button class="button button-primary play-button" data-start="journey" aria-label="Igraj za novo nalepko"><span class="play-symbol" aria-hidden="true">▶</span> IGRAJ</button></div>`;
 }
 function parentsPage() {
-  return `<div class="page-heading"><span class="eyebrow">ZA STARŠE IN VZGOJITELJE</span><h1>Majhni koraki, lep napredek.</h1><p>Pregled raziskovanja, ne ocena znanja. Otroka spodbudite in sledite njegovemu tempu.</p></div><div class="stat-grid"><div class="stat-card"><span>🌱</span><strong>${practiced()} <small>/ 25</small></strong><p>raziskanih črk</p></div><div class="stat-card"><span>🧭</span><strong>${state.sessions}</strong><p>končanih pustolovščin</p></div><div class="stat-card"><span>✨</span><strong>${state.stickers.length}</strong><p>zbranih nalepk</p></div></div><div class="progress-card"><h2>Kako gre posamezni črki?</h2><p>»Raziskana« pomeni vsaj eno končano nalogo. »Utrjujem« pomeni več vaj v različnih igrah.</p><div class="table-scroll"><table class="parent-table"><thead><tr><th>Črka</th><th>Opravljene naloge</th><th>Različne igre</th><th>Raziskovanje</th></tr></thead><tbody>${LETTERS.map(l=>{const p=state.letters[l.upper];return `<tr><th scope="row">${l.upper} <span>${l.word}</span></th><td>${p?.completed||0}</td><td>${p?.modes.length||0} / 5</td><td><span class="status-badge ${p?'has-progress':''}">${!p?'Še čaka':p.modes.length>=3&&p.completed>=3?'Utrjujem':'Raziskana'}</span></td></tr>`;}).join('')}</tbody></table></div></div><div class="parent-info-grid"><section class="progress-card"><h2>🔒 Zasebno in preprosto</h2><p>Brez prijave, oglasov ali beleženja glasu. Napredek se shranjuje samo v tem brskalniku. Brisanje podatkov brskalnika izbriše tudi napredek.</p><p>${saveFailed?'⚠ Shranjevanje ni na voljo. Napredek velja samo do zaprtja strani.':'✓ Lokalno shranjevanje je vključeno.'}</p><button class="text-link" data-action="reset">Izbriši lokalni napredek</button></section><section class="progress-card"><h2>🔊 Slovenska izgovarjava</h2><p id="voice-status">${hasSlovenianVoice()?'Slovenski glas je na voljo. Govor lahko kadarkoli izklopite.':'Ta brskalnik trenutno nima slovenskega glasu. Igra deluje slikovno; za govor namestite slovenski sistemski glas, če ga naprava podpira.'}</p><button class="button button-secondary" data-action="voice">Preizkusi glas</button><p class="small-note">Sistemski govorni servis lahko uporablja internet. Aplikacija sama ne pošilja posnetkov ali osebnih podatkov.</p></section></div>`;
+  return `<div class="page-heading"><span class="eyebrow">ZA STARŠE IN VZGOJITELJE</span><h1>Majhni koraki, lep napredek.</h1><p>Pregled raziskovanja, ne ocena znanja. Otroka spodbudite in sledite njegovemu tempu.</p></div>
+  <div class="stat-grid"><div class="stat-card"><span>🌱</span><strong>${practiced()} <small>/ 25</small></strong><p>raziskanih črk</p></div><div class="stat-card"><span>🧭</span><strong>${state.sessions}</strong><p>končanih pustolovščin</p></div><div class="stat-card"><span>✨</span><strong>${state.stickers.length}</strong><p>zbranih nalepk</p></div></div>
+  <div class="progress-card"><h2>Kako gre posamezni črki?</h2><p>»Raziskana« pomeni vsaj eno končano nalogo. »Utrjujem« pomeni več vaj v različnih igrah.</p><div class="table-scroll"><table class="parent-table"><thead><tr><th>Črka</th><th>Opravljene naloge</th><th>Različne igre</th><th>Raziskovanje</th></tr></thead><tbody>${LETTERS.map(l=>{const p=state.letters[l.upper];return `<tr><th scope="row">${l.upper} <span>${l.word}</span></th><td>${p?.completed||0}</td><td>${p?.modes.length||0} / 5</td><td><span class="status-badge ${p?'has-progress':''}">${!p?'Še čaka':p.modes.length>=3&&p.completed>=3?'Utrjujem':'Raziskana'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
+  <div class="parent-info-grid"><section class="progress-card"><h2>🔒 Zasebno in preprosto</h2><p>Brez prijave, oglasov ali beleženja glasu. Napredek se shranjuje samo v tem brskalniku. Brisanje podatkov brskalnika izbriše tudi napredek.</p><p>${saveFailed?'⚠ Shranjevanje ni na voljo. Napredek velja samo do zaprtja strani.':'✓ Lokalno shranjevanje je vključeno.'}</p><button class="text-link" data-action="reset">Izbriši lokalni napredek</button></section>
+  <section class="progress-card"><h2>🔊 Slovenski posnetki</h2><p id="voice-status">Govorna navodila, besede in črke so priloženi igri kot zvočne datoteke. Slovenskega glasu na napravi ni treba nameščati. Za prvi prenos posnetka je potrebna povezava.</p><button class="button button-secondary" data-action="voice">Preizkusi zvok</button><p class="small-note">Če zvoka ni, pritisnite sovico ali zvočnik, preverite glasnost predstavnosti na napravi in osvežite stran. Igra ne uporablja mikrofona ali zunanje govorne storitve za predvajanje priloženih posnetkov.</p><p class="small-note"><a href="./audio/sl/credits.md" target="_blank" rel="noopener">Izvor in licenca sintetičnega glasu</a></p></section></div>`;
 }
 function modesPage() {
   return `<div class="picture-page-heading"><h1>🎲 IGRE</h1>${owlHelp()}</div>${activityCards()}`;
@@ -159,6 +163,20 @@ function updateSoundButton() {
   button.setAttribute('aria-label',state.muted?'Vklopi zvok':'Izklopi zvok');
   button.setAttribute('aria-pressed',String(!state.muted));
 }
+function updateAudioFeedback(playback) {
+  const hint = playback.state==='blocked' ? 'Pritisni sovico za predvajanje zvoka.'
+    : playback.state==='error' ? 'Posnetek se ni naložil. Preverite povezavo in ponovno pritisnite sovico.'
+    : 'Sovica, pokaži in povej, kaj naj naredim';
+  for(const button of app.querySelectorAll('.owl-help')) {
+    button.dataset.audioState=playback.state;
+    button.setAttribute('aria-label',hint);
+    button.title=hint;
+    const icon=button.querySelector('[data-voice-icon]');
+    if(icon)icon.textContent=({loading:'⌛',blocked:'👆',error:'↻',muted:'🔇'})[playback.state]||'🔊';
+  }
+  const status=app.querySelector('#audio-playback-status');
+  if(status)status.textContent=['error','blocked'].includes(playback.state)?hint:'';
+}
 function explain(button) {
   const context=button.dataset.help;
   app.querySelectorAll('.is-explained').forEach(el=>el.classList.remove('is-explained'));
@@ -169,8 +187,8 @@ function explain(button) {
   const highlight=button.closest('.activity-choice') || pageTarget;
   highlight?.classList.add('is-explained');
   if(state.muted){state={...state,muted:false};setMuted(false);persist();updateSoundButton();}
-  if(!hasSlovenianVoice()) {
-    dialog('🔇', '<p>Slovenski glas ni na voljo. Pomaga naj odrasli.</p>', [{label:'🔒',ariaLabel:'Odpri kotiček za odrasle',run:(_,close)=>{close();parentsGate();}},{label:'✓',ariaLabel:'Zapri',run:(_,close)=>close()}]);
+  if(!hasBundledAudio()) {
+    dialog('🔇', '<p>Predvajanje zvoka ni na voljo. Pomaga naj odrasli.</p>', [{label:'🔒',ariaLabel:'Odpri kotiček za odrasle',run:(_,close)=>{close();parentsGate();}},{label:'✓',ariaLabel:'Zapri',run:(_,close)=>close()}]);
     return;
   }
   trySpeak(spokenModeHelp[context] || pageInstruction(context));
@@ -180,18 +198,19 @@ function render() {
   const route=(location.hash.slice(1)||'home').split('?')[0];
   const pages={home,letters:lettersPage,stickers:stickersPage,parents:parentsPage,modes:modesPage,play:playPage};
   const active=pages[route]?route:'home';
-  app.innerHTML=`<a class="skip-link" href="#main-content">Preskoči na vsebino</a><div class="app-shell">${header(active)}<main class="page-content" id="main-content" tabindex="-1">${pages[active]()}</main>${saveFailed?'<div class="storage-warning" role="status"><span aria-hidden="true">⚠</span><span class="sr-only">Napredka ni mogoče shraniti. Ostane le do zaprtja strani.</span><button data-action="parents" aria-label="Pojasnilo shranjevanja za odrasle">🔒</button></div>':''}</div>`;
+  app.innerHTML=`<a class="skip-link" href="#main-content">Preskoči na vsebino</a><div class="app-shell">${header(active)}<main class="page-content" id="main-content" tabindex="-1">${pages[active]()}</main><div class="sr-only" id="audio-playback-status" role="status" aria-live="polite"></div>${saveFailed?'<div class="storage-warning" role="status"><span aria-hidden="true">⚠</span><span class="sr-only">Napredka ni mogoče shraniti. Ostane le do zaprtja strani.</span><button data-action="parents" aria-label="Pojasnilo shranjevanja za odrasle">🔒</button></div>':''}</div>`;
   if(active==='play'&&session&&!session.finished) mountRound();
+  updateAudioFeedback(audioStatus());
   document.title=active==='home'?'Sovičin črkovni vrtec':`${{letters:'Vse črke',stickers:'Moj album',parents:'Za odrasle',play:'Igrava se',modes:'Igre'}[active]} · Sovičin vrtec`;
 }
 function nextRound() {
   if(!session?.results[session.index]) return;
   if(session.index===4) {
     if(session.finished) return;
-    const result=finishSession(state,STICKERS);state=result.state;pendingResult=result.sticker;session.finished=true;persist();playTone('complete');
+    const result=finishSession(state,STICKERS);state=result.state;pendingResult=result.sticker;session.finished=true;persist();
   } else session.index++;
   render();
-  if(session?.finished) trySpeak(`Bravo! ${pendingResult?'Nova nalepka.':'Vse nalepke so zbrane.'} Pritisni zvezdico za album.`);
+  if(session?.finished) { playTone('complete'); trySpeak(`Bravo! ${pendingResult?'Nova nalepka.':'Vse nalepke so zbrane.'} Pritisni zvezdico za album.`); }
 }
 let closeDialog = null;
 function dialog(title, body, actions) {
@@ -211,7 +230,10 @@ function parentsGate() {
   const a=6+Math.floor(Math.random()*4), b=3+Math.floor(Math.random()*4);
   dialog('Kotiček za odrasle',`<p>Ta pregled je namenjen odraslim. Za nadaljevanje izračunajte:</p><label class="gate-label" for="gate-answer">${a} + ${b} = ?</label><input id="gate-answer" type="number" inputmode="numeric" autocomplete="off" placeholder="Odgovor"><p class="gate-error" role="status"></p>`,[{label:'Odpri pregled',run:(el,close)=>{if(Number(el.querySelector('input').value)===a+b){close();navigate('parents');}else{el.querySelector('.gate-error').textContent='Poskusite še enkrat.';el.querySelector('input').focus();}}},{label:'Nazaj k igri',run:(_,close)=>close()}]);
 }
+app.addEventListener('pointerdown',()=>unlockAudio(),{capture:true,passive:true});
+app.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ')unlockAudio();},{capture:true});
 app.addEventListener('click',event=>{
+  unlockAudio();
   if(event.target.closest('.skip-link')){event.preventDefault();document.querySelector('#main-content')?.focus();return;}
   const button=event.target.closest('button');if(!button)return;
   if(button.dataset.help){explain(button);return;}
@@ -223,10 +245,11 @@ app.addEventListener('click',event=>{
     case 'parents': parentsGate();break;
     case 'next':nextRound();break;
     case 'leave':dialog('ODMOR?', '<div class="picture-dialog-scene" aria-hidden="true">🦉</div>',[{label:'▶ IGRAJ',ariaLabel:'Nadaljuj igro',run:(_,close)=>close()},{label:'🏠 DOMOV',ariaLabel:'Končaj krog in pojdi domov',run:(_,close)=>{close();session=null;navigate('home');}}]);trySpeak('Pritisni trikotnik za nadaljevanje ali hiško za domov.');break;
-    case 'voice':if(state.muted)showMessage('Zvok je izklopljen','Najprej vklopite zvok v glavi strani.');else if(!hasSlovenianVoice())showMessage('Slovenski glas ni na voljo','Preverite govorne nastavitve svoje naprave. Igra tudi brez izgovarjave ostane uporabna.');else trySpeak('Živjo! Jaz sem sovica. Skupaj raziskujva črke.');break;
+    case 'voice':if(state.muted){state={...state,muted:false};setMuted(false);persist();updateSoundButton();}trySpeak('Živjo! Jaz sem sovica. Skupaj raziskujva črke.');break;
     case 'reset':dialog('Izbrišem ves napredek?', '<p>Izbrisane bodo vse raziskane črke in zbrane nalepke v tem brskalniku. Tega ni mogoče razveljaviti.</p>',[{label:'Ne, ohrani napredek',run:(_,close)=>close()},{label:'Da, izbriši',run:(_,close)=>{state=freshState();session=null;setMuted(false);persist();close();render();}}]);break;
   }
 });
 window.addEventListener('hashchange',()=>{closeDialog?.();render();window.scrollTo({top:0,behavior:'instant'});if(['letters','stickers','modes'].includes(location.hash.slice(1)))trySpeak(pageInstruction('page'));});
 window.addEventListener('pagehide',()=>{game?.destroy();stopAudio();});
+onAudioState(updateAudioFeedback);
 render();
