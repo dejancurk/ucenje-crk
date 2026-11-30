@@ -3,11 +3,13 @@ import './games.css';
 import './extras.css';
 import './child-ui.css';
 import './picture-ui.css';
+import './pwa.css';
 import { LETTERS, STICKERS, MODES, GROUPS } from './content.js';
 import { owlSvg, gardenSvg } from './art.js';
 import { speak, playTone, setMuted, hasBundledAudio, unlockAudio, stopAudio, onAudioState, audioStatus } from './audio.js';
 import { mountGame } from './games.js';
 import { freshState, readState, writeState, recordRound, finishSession, groupUnlocked, levelFor } from './state.js';
+import { initPwa, pwaStatus, onPwaState, installPwa, applyPwaUpdate, refreshPwa } from './pwa.js';
 
 const app = document.querySelector('#app');
 let storage;
@@ -68,7 +70,21 @@ function parentsPage() {
   <div class="stat-grid"><div class="stat-card"><span>🌱</span><strong>${practiced()} <small>/ 25</small></strong><p>raziskanih črk</p></div><div class="stat-card"><span>🧭</span><strong>${state.sessions}</strong><p>končanih pustolovščin</p></div><div class="stat-card"><span>✨</span><strong>${state.stickers.length}</strong><p>zbranih nalepk</p></div></div>
   <div class="progress-card"><h2>Kako gre posamezni črki?</h2><p>»Raziskana« pomeni vsaj eno končano nalogo. »Utrjujem« pomeni več vaj v različnih igrah.</p><div class="table-scroll"><table class="parent-table"><thead><tr><th>Črka</th><th>Opravljene naloge</th><th>Različne igre</th><th>Raziskovanje</th></tr></thead><tbody>${LETTERS.map(l=>{const p=state.letters[l.upper];return `<tr><th scope="row">${l.upper} <span>${l.word}</span></th><td>${p?.completed||0}</td><td>${p?.modes.length||0} / 5</td><td><span class="status-badge ${p?'has-progress':''}">${!p?'Še čaka':p.modes.length>=3&&p.completed>=3?'Utrjujem':'Raziskana'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
   <div class="parent-info-grid"><section class="progress-card"><h2>🔒 Zasebno in preprosto</h2><p>Brez prijave, oglasov ali beleženja glasu. Napredek se shranjuje samo v tem brskalniku. Brisanje podatkov brskalnika izbriše tudi napredek.</p><p>${saveFailed?'⚠ Shranjevanje ni na voljo. Napredek velja samo do zaprtja strani.':'✓ Lokalno shranjevanje je vključeno.'}</p><button class="text-link" data-action="reset">Izbriši lokalni napredek</button></section>
-  <section class="progress-card"><h2>🔊 Slovenski posnetki</h2><p id="voice-status">Govorna navodila, besede in črke so priloženi igri kot zvočne datoteke. Slovenskega glasu na napravi ni treba nameščati. Za prvi prenos posnetka je potrebna povezava.</p><button class="button button-secondary" data-action="voice">Preizkusi zvok</button><p class="small-note">Če zvoka ni, pritisnite sovico ali zvočnik, preverite glasnost predstavnosti na napravi in osvežite stran. Igra ne uporablja mikrofona ali zunanje govorne storitve za predvajanje priloženih posnetkov.</p><p class="small-note"><a href="./audio/sl/credits.md" target="_blank" rel="noopener">Izvor in licenca sintetičnega glasu</a></p></section></div>`;
+  <section class="progress-card"><h2>🔊 Slovenski posnetki</h2><p id="voice-status">Govorna navodila, besede in črke so priloženi igri kot zvočne datoteke. Slovenskega glasu na napravi ni treba nameščati. Za prvi prenos posnetka je potrebna povezava.</p><button class="button button-secondary" data-action="voice">Preizkusi zvok</button><p class="small-note">Če zvoka ni, pritisnite sovico ali zvočnik, preverite glasnost predstavnosti na napravi in osvežite stran. Igra ne uporablja mikrofona ali zunanje govorne storitve za predvajanje priloženih posnetkov.</p><p class="small-note"><a href="./audio/sl/credits.md" target="_blank" rel="noopener">Izvor in licenca sintetičnega glasu</a></p></section></div>${pwaPanel()}`;
+}
+function pwaPanel() {
+  return `<section class="progress-card pwa-panel" id="pwa-panel"><h2>📲 Namestitev na tablico</h2><p>V Chromu za Android odprite meni ⋮ → <strong>Dodaj na začetni zaslon</strong> → <strong>Namesti</strong>. Nato igro odprite z ikono sovice na začetnem zaslonu, ne iz zavihka brskalnika.</p><p>Namestitev uporablja celozaslonski način. Če ga naprava ne podpre, se igra odpre samostojno brez naslovne vrstice. Način ni zaklep tablice; sistemske poteze ostanejo na voljo.</p><p id="pwa-offline-status" role="status" aria-live="polite"></p><p class="small-note">Pred prvo uporabo brez povezave pustite stran odprto, dokler ni priprava končana. Igra in vsi slovenski posnetki se shranijo na napravo (približno 6 MB zvoka). Brisanje podatkov brskalnika ali pomanjkanje prostora lahko izbriše predpomnilnik in napredek.</p><div class="pwa-actions"><button class="button button-primary" data-action="pwa-install">📲 Namesti igro</button><button class="button button-secondary" data-action="pwa-update" hidden>↻ Posodobi igro</button><button class="button button-secondary" data-action="pwa-retry" hidden>Ponovi pripravo</button></div></section>`;
+}
+function updatePwaFeedback(pwa) {
+  const panel=app.querySelector('#pwa-panel');
+  if(!panel)return;
+  const status=panel.querySelector('#pwa-offline-status');
+  status.textContent=pwa.error || (pwa.offlineReady?'✓ Igra in vsi slovenski posnetki so pripravljeni za uporabo brez povezave.':!pwa.enabled?'Namestitev in uporaba brez povezave sta na voljo na objavljeni različici.':!pwa.supported?'Ta brskalnik ne podpira uporabe brez povezave. Odprite igro v posodobljenem Chromu.':'Pripravljam igro in zvok za uporabo brez povezave. Pustite stran odprto z internetno povezavo.');
+  status.classList.toggle('pwa-offline-ready',pwa.offlineReady);
+  const install=panel.querySelector('[data-action="pwa-install"]');
+  install.hidden=pwa.installed;
+  panel.querySelector('[data-action="pwa-update"]').hidden=!pwa.updateAvailable;
+  panel.querySelector('[data-action="pwa-retry"]').hidden=!pwa.error;
 }
 function modesPage() {
   return `<div class="picture-page-heading"><h1>🎲 IGRE</h1>${owlHelp()}</div>${activityCards()}`;
@@ -201,6 +217,7 @@ function render() {
   app.innerHTML=`<a class="skip-link" href="#main-content">Preskoči na vsebino</a><div class="app-shell">${header(active)}<main class="page-content" id="main-content" tabindex="-1">${pages[active]()}</main><div class="sr-only" id="audio-playback-status" role="status" aria-live="polite"></div>${saveFailed?'<div class="storage-warning" role="status"><span aria-hidden="true">⚠</span><span class="sr-only">Napredka ni mogoče shraniti. Ostane le do zaprtja strani.</span><button data-action="parents" aria-label="Pojasnilo shranjevanja za odrasle">🔒</button></div>':''}</div>`;
   if(active==='play'&&session&&!session.finished) mountRound();
   updateAudioFeedback(audioStatus());
+  updatePwaFeedback(pwaStatus());
   document.title=active==='home'?'Sovičin črkovni vrtec':`${{letters:'Vse črke',stickers:'Moj album',parents:'Za odrasle',play:'Igrava se',modes:'Igre'}[active]} · Sovičin vrtec`;
 }
 function nextRound() {
@@ -243,6 +260,9 @@ app.addEventListener('click',event=>{
   switch(button.dataset.action){
     case 'mute': state={...state,muted:!state.muted};setMuted(state.muted);persist();updateSoundButton();if(!state.muted)playTone('tap');break;
     case 'parents': parentsGate();break;
+    case 'pwa-install':installPwa().then(result=>{if(result.outcome==='unavailable')showMessage('Namesti igro','V Chromu za Android izberite meni ⋮ → Dodaj na začetni zaslon → Namesti. Če je igra že nameščena, jo odprite z ikono na začetnem zaslonu.');});break;
+    case 'pwa-update':dialog('Posodobim igro?', '<p>Igra se bo znova odprla. Shranjeni napredek in nalepke ostanejo, nedokončani krog pa se prekine.</p>',[{label:'Posodobi',run:(_,close)=>{close();applyPwaUpdate();}},{label:'Pozneje',run:(_,close)=>close()}]);break;
+    case 'pwa-retry':refreshPwa();break;
     case 'next':nextRound();break;
     case 'leave':dialog('ODMOR?', '<div class="picture-dialog-scene" aria-hidden="true">🦉</div>',[{label:'▶ IGRAJ',ariaLabel:'Nadaljuj igro',run:(_,close)=>close()},{label:'🏠 DOMOV',ariaLabel:'Končaj krog in pojdi domov',run:(_,close)=>{close();session=null;navigate('home');}}]);trySpeak('Pritisni trikotnik za nadaljevanje ali hiško za domov.');break;
     case 'voice':if(state.muted){state={...state,muted:false};setMuted(false);persist();updateSoundButton();}trySpeak('Živjo! Jaz sem sovica. Skupaj raziskujva črke.');break;
@@ -252,4 +272,6 @@ app.addEventListener('click',event=>{
 window.addEventListener('hashchange',()=>{closeDialog?.();render();window.scrollTo({top:0,behavior:'instant'});if(['letters','stickers','modes'].includes(location.hash.slice(1)))trySpeak(pageInstruction('page'));});
 window.addEventListener('pagehide',()=>{game?.destroy();stopAudio();});
 onAudioState(updateAudioFeedback);
+onPwaState(updatePwaFeedback);
 render();
+initPwa();

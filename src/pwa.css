@@ -1,0 +1,6 @@
+body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}
+.pwa-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.pwa-panel ol{padding-left:24px;color:var(--ink-soft);line-height:1.8}
+.pwa-panel .pwa-offline-ready{color:#3d7041}
+.pwa-panel [hidden]{display:none!important}
+@media(display-mode:fullscreen),(display-mode:standalone){html{overscroll-behavior-y:none}.app-shell{min-height:100dvh}.site-header{padding-top:8px}.page-content{padding-bottom:max(24px,env(safe-area-inset-bottom))}}

@@ -36,6 +36,8 @@ jobs:
         run: npm run test:e2e
       - name: Build static website
         run: npm run build
+      - name: Test installation and offline playback
+        run: npm run test:pwa
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website

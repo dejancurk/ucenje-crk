@@ -46,7 +46,7 @@ Brskalniški testi na Windows uporabljajo nameščeni Microsoft Edge; drugje pre
 - Za prvi prenos posameznega posnetka je potrebna povezava. Prvi dotik odklene predvajanje; če brskalnik zvok blokira, ga ponovite z dotikom sovice ali zvočnika. Utišanje in prehod na drug zaslon ustavita prejšnji govor. Ob napaki prenosa sovica pokaže znak za ponovitev.
 - Učinki so lokalno ustvarjeni z Web Audio. Za predvajanje MP3 ni zunanje govorne storitve, API ključa ali mikrofona; aplikacija ne snema otroka. Veliki tiskani gumbi, slikovne naloge, govorna navodila in kazalna ročica vodijo nebralce; male črke v naprednejšem spominu ostanejo pravilne.
 - Otroški zasloni nimajo sloganov ali razlagalnih odstavkov: glavni trikotnik začne igro, kartice prikazujejo slikovne primere miniiger, zvočnik ob vsaki kartici pa razloži pravila brez začetka kroga. Sovica ponovi navodilo trenutnega zaslona in vizualno označi mesto za dotik. Klik na govorno pomoč izrecno vklopi zvok, če je bil izklopljen.
-- Brez povezave je po nalaganju možna uporaba že naloženega zaslona; namestljiv način PWA in zagotovljen zagon brez povezave nista vključena.
+- Igro lahko namestite kot celozaslonsko PWA. Po končani pripravi so igra in vsi slovenski posnetki na voljo brez povezave. Navodila za Android, preverjanje pripravljenosti in posodobitve so v [PWA.md](PWA.md).
 
 ## Razdelitev dela
 

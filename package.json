@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-pwa.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:pwa": "playwright test --config=playwright.pwa.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
