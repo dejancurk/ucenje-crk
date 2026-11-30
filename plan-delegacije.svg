@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1000" viewBox="0 0 1280 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Sovičin črkovni vrtec – načrt delegacije</title>
+  <desc id="desc">Trije vzporedni agenti GPT-6 Luna High razvijejo oblikovanje, miniigre in slovensko vsebino. Integrator poveže aplikacijo. Četrti agent preveri kakovost.</desc>
+  <defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#eaded0"/></pattern><marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="m1 1 6 4-6 4" fill="none" stroke="#a090a2" stroke-width="1.5"/></marker></defs>
+  <rect width="1280" height="1000" rx="32" fill="#fff9ee"/><rect width="1280" height="1000" rx="32" fill="url(#dots)"/>
+  <g font-family="Trebuchet MS, Arial, sans-serif" fill="#432f47">
+    <rect x="60" y="48" width="252" height="30" rx="15" fill="#e4edde"/><text x="80" y="68" font-size="11" font-weight="bold" letter-spacing="2">OD IDEJE DO PUSTOLOVŠČINE</text>
+    <text x="60" y="134" font-size="43" font-weight="bold" letter-spacing="-1.5">Velike črke. Malo čarovnije.</text>
+    <text x="60" y="170" font-size="18" fill="#807084">Sovičin črkovni vrtec · spletna igra za otroke 5–6 let</text>
+    <rect x="1010" y="54" width="207" height="74" rx="20" fill="#432f47"/><text x="1034" y="84" font-size="16" font-weight="bold" fill="#fff9ee">GPT-6 Luna</text><text x="1034" y="108" font-size="13" fill="#e4cce5">HIGH · 4 AGENTI</text>
+    <g fill="none" stroke="#b2a3b0" stroke-width="2.5"><path d="M640 209v27M244 260v-24h792v24M640 236v24"/><path d="M244 535v37h792v-37M640 572v35" marker-end="url(#arrow)"/><path d="M640 736v36" marker-end="url(#arrow)"/></g>
+    <circle cx="640" cy="209" r="7" fill="#ed786b"/>
+    <rect x="60" y="266" width="368" height="270" rx="25" fill="#efdfed" stroke="#e1cce1"/>
+    <rect x="456" y="266" width="368" height="270" rx="25" fill="#fce3ce" stroke="#ecd1b8"/>
+    <rect x="852" y="266" width="368" height="270" rx="25" fill="#e1eddd" stroke="#cbdfc5"/>
+    <g font-size="12" font-weight="bold" letter-spacing="2" fill="#8f768e"><text x="88" y="300">AGENT 01</text><text x="484" y="300">AGENT 02</text><text x="880" y="300">AGENT 03</text></g>
+    <rect x="88" y="318" width="50" height="50" rx="15" fill="#fff9ee"/><path d="m101 352 8-23 16 6-8 23-16-6Z" fill="#ac7ba8"/><circle cx="126" cy="334" r="4" fill="#ed786b"/>
+    <rect x="484" y="318" width="50" height="50" rx="15" fill="#fff9ee"/><rect x="496" y="330" width="27" height="27" rx="7" fill="#ed9873"/><g fill="#fff9ee"><circle cx="503" cy="337" r="2"/><circle cx="516" cy="337" r="2"/><circle cx="509" cy="344" r="2"/><circle cx="503" cy="351" r="2"/><circle cx="516" cy="351" r="2"/></g>
+    <rect x="880" y="318" width="50" height="50" rx="15" fill="#fff9ee"/><text x="891" y="352" font-size="30" font-weight="bold" fill="#749978">Č</text>
+    <g font-size="23" font-weight="bold"><text x="88" y="402">Svet, ki vabi k igri</text><text x="484" y="402">Pet poti do znanja</text><text x="880" y="402">Slovenščina s srcem</text></g>
+    <g font-size="15" fill="#756675"><text x="88" y="436">Sovica in izvirne SVG ilustracije</text><text x="88" y="463">Mavrične kartice in živalski vrt</text><text x="88" y="490">Veliki gumbi za male prste</text><text x="484" y="436">Poišči črko · poveži sliko · glas</text><text x="484" y="463">Črkovni spomin · sledenje črkam</text><text x="484" y="490">Namigi namesto kaznovanja</text><text x="880" y="436">Vseh 25 črk, tudi Č, Š in Ž</text><text x="880" y="463">Prijazne besede in zbirka nalepk</text><text x="880" y="490">Slovenski sistemski glas in zvoki</text></g>
+    <rect x="210" y="610" width="860" height="126" rx="25" fill="#432f47"/>
+    <circle cx="263" cy="672" r="27" fill="#ed786b"/><path d="m250 672 10 10 17-20" fill="none" stroke="#fff9ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="314" y="649" fill="#f9ceb0" font-size="11" letter-spacing="2" font-weight="bold">INTEGRATOR · POVEZOVANJE V CELOTO</text><text x="314" y="681" fill="#fff9ee" font-size="24" font-weight="bold">Ena sovica. Ena povezana izkušnja.</text><text x="314" y="709" fill="#dacbdc" font-size="14">Vodena pot + prosta izbira · lokalni napredek · album · pregled za odrasle</text>
+    <rect x="300" y="782" width="680" height="89" rx="23" fill="#fffdf8" stroke="#dfd0d9" stroke-width="2"/>
+    <text x="330" y="814" font-size="11" fill="#9c7da0" font-weight="bold" letter-spacing="2">AGENT 04 · NEODVISNI PREGLED KAKOVOSTI</text><text x="330" y="845" font-size="19" font-weight="bold">Vsebina + delovanje + testi + moj preizkus v brskalniku</text>
+    <g font-size="13" fill="#8e7e89"><text x="60" y="942">5 izzivov → nova nalepka → malo gibanja → novo odkritje</text><text x="906" y="942">BREZ OGLASOV. BREZ HITENJA.</text></g>
+  </g>
+</svg>
